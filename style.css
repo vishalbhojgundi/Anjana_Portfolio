@@ -7,7 +7,6 @@
     --paper: #fbfaf7;
     --tint: #f1f0eb;
     --line: #dedbd3;
-    --white: #ffffff;
     --max: 1100px;
 }
 
@@ -43,14 +42,13 @@ a {
     max-width: 850px;
 }
 
-
 /* NAVIGATION */
 
 .site-header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(251, 250, 247, 0.95);
+    background: rgba(251, 250, 247, 0.96);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--line);
 }
@@ -112,8 +110,7 @@ h2 span {
     margin: 5px;
 }
 
-
-/* HOME SECTION */
+/* HOME */
 
 .hero {
     min-height: 640px;
@@ -128,8 +125,7 @@ h2 span {
     grid-template-columns: 1.15fr 0.85fr;
     gap: 50px;
     align-items: center;
-    padding-top: 65px;
-    padding-bottom: 90px;
+    padding: 65px 0 90px;
 }
 
 .eyebrow,
@@ -201,13 +197,7 @@ h2 span {
     color: var(--accent);
 }
 
-.contact-icon {
-    color: var(--accent);
-    margin-right: 5px;
-}
-
-
-/* MECHANICAL DESIGN ART */
+/* HERO ART */
 
 .hero-art {
     min-height: 390px;
@@ -285,7 +275,6 @@ h2 span {
     letter-spacing: 0.17em;
 }
 
-
 /* COMMON SECTIONS */
 
 .section {
@@ -317,7 +306,6 @@ h2 {
     border-radius: 3px;
     font-size: 0.82rem;
 }
-
 
 /* EDUCATION */
 
@@ -361,7 +349,6 @@ h2 {
 }
 
 .timeline-card p {
-    margin: 0;
     color: var(--muted);
 }
 
@@ -369,7 +356,6 @@ h2 {
     color: var(--muted);
     font-size: 0.9rem;
 }
-
 
 /* TECHNICAL SKILLS */
 
@@ -397,8 +383,7 @@ h2 {
     display: flex;
     flex-wrap: wrap;
     gap: 9px;
-    padding: 0;
-    margin: 17px 0 0;
+    margin-top: 17px;
 }
 
 .tag-list li {
@@ -408,8 +393,7 @@ h2 {
     border-radius: 2px;
 }
 
-
-/* CERTIFICATIONS */
+/* CAD TRAINING & CREDENTIALS */
 
 .cert-grid {
     display: grid;
@@ -422,6 +406,12 @@ h2 {
     border: 1px solid var(--line);
     padding: 22px;
     min-height: 130px;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.cert-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
 }
 
 .cert-item span {
@@ -434,14 +424,12 @@ h2 {
     margin-top: 10px;
 }
 
-
-/* INTERNSHIP */
+/* INTERNSHIP & TRAINING */
 
 .training-card ul,
 .project-content ul {
     color: var(--muted);
     padding-left: 20px;
-    margin-bottom: 0;
 }
 
 .training-card li,
@@ -449,50 +437,7 @@ h2 {
     margin: 8px 0;
 }
 
-
-/* PROJECT */
-
-.project-section {
-    background: var(--paper);
-}
-
-.project-card {
-    display: grid;
-    grid-template-columns: 0.75fr 1.25fr;
-    border: 1px solid var(--line);
-    background: white;
-}
-
-.project-visual {
-    min-height: 310px;
-    background: #26343b;
-    color: #f4e9dc;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    letter-spacing: 0.15em;
-    font-size: 0.67rem;
-}
-
-.robot-icon {
-    font-size: 7rem;
-    color: #d28a62;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    width: 170px;
-    height: 170px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-}
-
-.project-content {
-    padding: 35px;
-}
-
-
-/* PDF CERTIFICATES */
+/* INTERNSHIP PDF CERTIFICATES */
 
 .certificate-intro {
     max-width: 720px;
@@ -530,10 +475,6 @@ h2 {
     place-items: center;
     font-size: 1.8rem;
     margin-bottom: 20px;
-}
-
-.certificate-number {
-    display: none;
 }
 
 .certificate-card h3 {
@@ -604,6 +545,46 @@ h2 {
     background: var(--accent-dark);
 }
 
+/* FEATURED PROJECT */
+
+.project-section {
+    background: var(--paper);
+}
+
+.project-card {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    border: 1px solid var(--line);
+    background: white;
+}
+
+.project-visual {
+    min-height: 310px;
+    background: #26343b;
+    color: #f4e9dc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    letter-spacing: 0.15em;
+    font-size: 0.67rem;
+}
+
+.robot-icon {
+    font-size: 7rem;
+    color: #d28a62;
+    width: 170px;
+    height: 170px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+}
+
+.project-content {
+    padding: 35px;
+}
 
 /* LANGUAGES */
 
@@ -619,7 +600,6 @@ h2 {
     background: var(--paper);
     font-weight: 600;
 }
-
 
 /* CONTACT */
 
@@ -661,7 +641,6 @@ h2 {
     color: #e6a17b;
 }
 
-
 /* FOOTER */
 
 .footer {
@@ -677,12 +656,7 @@ h2 {
     color: var(--muted);
 }
 
-.footer p {
-    margin: 0;
-}
-
-
-/* TABLET RESPONSIVE */
+/* TABLET */
 
 @media (max-width: 950px) {
 
@@ -691,12 +665,7 @@ h2 {
         font-size: 0.76rem;
     }
 
-    .certificate-grid {
-        gap: 16px;
-    }
-
 }
-
 
 /* MOBILE NAVIGATION */
 
@@ -749,7 +718,6 @@ h2 {
 
 }
 
-
 /* SMALL MOBILE */
 
 @media (max-width: 640px) {
@@ -767,8 +735,7 @@ h2 {
     }
 
     .hero-grid {
-        padding-top: 65px;
-        padding-bottom: 75px;
+        padding: 65px 0 75px;
     }
 
     .hero h1 {

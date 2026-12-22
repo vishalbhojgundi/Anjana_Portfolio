@@ -1,12 +1,10 @@
 
-// =====================================
+// ================================
 // MOBILE NAVIGATION
-// =====================================
+// ================================
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-
-// Open and close mobile navigation
 
 menuToggle.addEventListener("click", () => {
 
@@ -19,9 +17,10 @@ menuToggle.addEventListener("click", () => {
 
 });
 
-// Close navigation after selecting a section
 
-document.querySelectorAll(".nav-links a").forEach((link) => {
+// Close navigation after clicking a link
+
+document.querySelectorAll(".nav-links a").forEach(link => {
 
     link.addEventListener("click", () => {
 
@@ -37,23 +36,22 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
 });
 
 
-// =====================================
+// ================================
 // AUTOMATIC COPYRIGHT YEAR
-// =====================================
+// ================================
 
 const yearElement = document.getElementById("year");
 
-yearElement.textContent = new Date().getFullYear();
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
 
 
-// =====================================
-// CERTIFICATE PDF CHECK
-// =====================================
+// ================================
+// CERTIFICATE LINKS
+// ================================
 
-// Certificate links open the PDF in a new tab.
-// The PDF files must exist in the certificates folder.
-
-document.querySelectorAll(".certificate-view").forEach((link) => {
+document.querySelectorAll(".certificate-view").forEach(link => {
 
     link.addEventListener("click", () => {
 
@@ -67,13 +65,13 @@ document.querySelectorAll(".certificate-view").forEach((link) => {
 });
 
 
-// =====================================
-// SMOOTH NAVIGATION
-// =====================================
+// ================================
+// SMOOTH SCROLLING
+// ================================
 
-document.querySelectorAll('a[href^="#"]').forEach((link) => {
+document.querySelectorAll('a[href^="#"]').forEach(link => {
 
-    link.addEventListener("click", (event) => {
+    link.addEventListener("click", event => {
 
         const targetId = link.getAttribute("href");
 
