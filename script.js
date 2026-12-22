@@ -1,10 +1,13 @@
 
-// Mobile Navigation
+// =====================================
+// MOBILE NAVIGATION
+// =====================================
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-// Open and close mobile menu
+// Open and close mobile navigation
+
 menuToggle.addEventListener("click", () => {
 
     const isOpen = navLinks.classList.toggle("open");
@@ -16,7 +19,7 @@ menuToggle.addEventListener("click", () => {
 
 });
 
-// Close menu after clicking navigation link
+// Close navigation after selecting a section
 
 document.querySelectorAll(".nav-links a").forEach((link) => {
 
@@ -33,7 +36,64 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
 
 });
 
-// Automatically display current year
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+// =====================================
+// AUTOMATIC COPYRIGHT YEAR
+// =====================================
+
+const yearElement = document.getElementById("year");
+
+yearElement.textContent = new Date().getFullYear();
+
+
+// =====================================
+// CERTIFICATE PDF CHECK
+// =====================================
+
+// Certificate links open the PDF in a new tab.
+// The PDF files must exist in the certificates folder.
+
+document.querySelectorAll(".certificate-view").forEach((link) => {
+
+    link.addEventListener("click", () => {
+
+        console.log(
+            "Opening certificate:",
+            link.getAttribute("href")
+        );
+
+    });
+
+});
+
+
+// =====================================
+// SMOOTH NAVIGATION
+// =====================================
+
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+
+        const targetId = link.getAttribute("href");
+
+        if (targetId === "#") {
+            return;
+        }
+
+        const target = document.querySelector(targetId);
+
+        if (target) {
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+    });
+
+});

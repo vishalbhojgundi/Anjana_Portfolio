@@ -1,6 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
     --ink: #17232d;
     --muted: #65727d;
@@ -9,20 +7,22 @@
     --paper: #fbfaf7;
     --tint: #f1f0eb;
     --line: #dedbd3;
-    --white: #fff;
+    --white: #ffffff;
     --max: 1100px;
 }
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
-    margin: 0;
     color: var(--ink);
     background: var(--paper);
     font-family: 'DM Sans', sans-serif;
@@ -43,15 +43,16 @@ a {
     max-width: 850px;
 }
 
+
 /* NAVIGATION */
 
 .site-header {
     position: sticky;
     top: 0;
-    z-index: 20;
-    background: rgba(251,250,247,.93);
+    z-index: 100;
+    background: rgba(251, 250, 247, 0.95);
     backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(222,219,211,.8);
+    border-bottom: 1px solid var(--line);
 }
 
 .nav {
@@ -63,7 +64,7 @@ a {
 
 .brand {
     font: 800 1.35rem 'Manrope', sans-serif;
-    letter-spacing: .12em;
+    letter-spacing: 0.12em;
 }
 
 .brand span,
@@ -75,16 +76,14 @@ h2 span {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 19px;
     list-style: none;
-    margin: 0;
-    padding: 0;
-    font-size: .88rem;
+    font-size: 0.83rem;
     font-weight: 600;
 }
 
 .nav-links a {
-    transition: color .2s;
+    transition: color 0.2s;
 }
 
 .nav-links a:hover {
@@ -93,7 +92,7 @@ h2 span {
 
 .nav-contact {
     border: 1px solid var(--ink);
-    padding: 9px 17px;
+    padding: 9px 15px;
     border-radius: 3px;
 }
 
@@ -102,6 +101,7 @@ h2 span {
     border: 0;
     background: none;
     padding: 8px;
+    cursor: pointer;
 }
 
 .menu-toggle span {
@@ -111,6 +111,7 @@ h2 span {
     background: var(--ink);
     margin: 5px;
 }
+
 
 /* HOME SECTION */
 
@@ -124,7 +125,7 @@ h2 span {
 
 .hero-grid {
     display: grid;
-    grid-template-columns: 1.15fr .85fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 50px;
     align-items: center;
     padding-top: 65px;
@@ -134,15 +135,15 @@ h2 span {
 .eyebrow,
 .small-label {
     color: var(--accent);
-    font-size: .72rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    letter-spacing: .17em;
+    letter-spacing: 0.17em;
 }
 
 .hero h1 {
     font: 800 clamp(3.4rem, 7vw, 6.2rem)/1.05
           'Manrope', sans-serif;
-    letter-spacing: -.065em;
+    letter-spacing: -0.065em;
     margin: 18px 0;
 }
 
@@ -166,9 +167,9 @@ h2 span {
     min-height: 47px;
     padding: 0 21px;
     font-weight: 700;
-    font-size: .9rem;
+    font-size: 0.9rem;
     border-radius: 3px;
-    transition: transform .2s, background .2s;
+    transition: transform 0.2s, background 0.2s;
 }
 
 .button:hover {
@@ -193,7 +194,7 @@ h2 span {
     flex-wrap: wrap;
     gap: 18px;
     color: var(--muted);
-    font-size: .84rem;
+    font-size: 0.84rem;
 }
 
 .quick-contact a:hover {
@@ -204,6 +205,7 @@ h2 span {
     color: var(--accent);
     margin-right: 5px;
 }
+
 
 /* MECHANICAL DESIGN ART */
 
@@ -241,16 +243,26 @@ h2 span {
     background: #eee4d9;
     color: var(--accent);
     font-size: 8rem;
-    box-shadow: 0 25px 65px rgba(65,45,30,.12);
+    box-shadow: 0 25px 65px rgba(65, 45, 30, 0.12);
+    animation: rotateGear 20s linear infinite;
+}
+
+@keyframes rotateGear {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .art-label {
     position: absolute;
     background: var(--paper);
     padding: 7px 12px;
-    font-size: .67rem;
+    font-size: 0.67rem;
     font-weight: 700;
-    letter-spacing: .16em;
+    letter-spacing: 0.16em;
 }
 
 .label-top {
@@ -269,9 +281,10 @@ h2 span {
     left: 50%;
     transform: translateX(-50%);
     color: var(--muted);
-    font-size: .65rem;
-    letter-spacing: .17em;
+    font-size: 0.65rem;
+    letter-spacing: 0.17em;
 }
+
 
 /* COMMON SECTIONS */
 
@@ -285,8 +298,8 @@ h2 span {
 
 h2 {
     font: 800 clamp(2rem, 4vw, 3rem)/1.15
-          'Manrope', sans-serif;
-    letter-spacing: -.045em;
+         'Manrope', sans-serif;
+    letter-spacing: -0.045em;
     margin: 8px 0 30px;
 }
 
@@ -302,8 +315,9 @@ h2 {
     background: #eee9e0;
     color: var(--muted);
     border-radius: 3px;
-    font-size: .82rem;
+    font-size: 0.82rem;
 }
+
 
 /* EDUCATION */
 
@@ -333,8 +347,8 @@ h2 {
 
 .timeline-date {
     color: var(--accent);
-    font-size: .7rem;
-    letter-spacing: .12em;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
     font-weight: 700;
 }
 
@@ -353,10 +367,11 @@ h2 {
 
 .muted {
     color: var(--muted);
-    font-size: .9rem;
+    font-size: 0.9rem;
 }
 
-/* SKILLS */
+
+/* TECHNICAL SKILLS */
 
 .cards-grid,
 .training-grid {
@@ -389,9 +404,10 @@ h2 {
 .tag-list li {
     background: var(--tint);
     padding: 7px 11px;
-    font-size: .83rem;
+    font-size: 0.83rem;
     border-radius: 2px;
 }
+
 
 /* CERTIFICATIONS */
 
@@ -410,13 +426,14 @@ h2 {
 
 .cert-item span {
     color: var(--accent);
-    font: 700 .8rem 'Manrope', sans-serif;
+    font: 700 0.8rem 'Manrope', sans-serif;
 }
 
 .cert-item p {
     font-weight: 600;
-    margin-bottom: 0;
+    margin-top: 10px;
 }
+
 
 /* INTERNSHIP */
 
@@ -432,6 +449,7 @@ h2 {
     margin: 8px 0;
 }
 
+
 /* PROJECT */
 
 .project-section {
@@ -440,7 +458,7 @@ h2 {
 
 .project-card {
     display: grid;
-    grid-template-columns: .75fr 1.25fr;
+    grid-template-columns: 0.75fr 1.25fr;
     border: 1px solid var(--line);
     background: white;
 }
@@ -454,14 +472,14 @@ h2 {
     align-items: center;
     justify-content: center;
     gap: 22px;
-    letter-spacing: .15em;
-    font-size: .67rem;
+    letter-spacing: 0.15em;
+    font-size: 0.67rem;
 }
 
 .robot-icon {
     font-size: 7rem;
     color: #d28a62;
-    border: 1px solid rgba(255,255,255,.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
     width: 170px;
     height: 170px;
     display: grid;
@@ -472,6 +490,120 @@ h2 {
 .project-content {
     padding: 35px;
 }
+
+
+/* PDF CERTIFICATES */
+
+.certificate-intro {
+    max-width: 720px;
+}
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 35px;
+}
+
+.certificate-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.certificate-icon {
+    width: 65px;
+    height: 65px;
+    background: #f2e8de;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.certificate-number {
+    display: none;
+}
+
+.certificate-card h3 {
+    font: 700 1.2rem 'Manrope', sans-serif;
+    margin: 12px 0;
+}
+
+.certificate-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.certificate-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 13px;
+    background: var(--tint);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.certificate-details span:first-child {
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.certificate-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.certificate-actions a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 15px;
+    border-radius: 3px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.certificate-actions a:hover {
+    transform: translateY(-2px);
+}
+
+.certificate-view {
+    background: var(--ink);
+    color: white;
+}
+
+.certificate-view:hover {
+    background: var(--accent);
+}
+
+.certificate-download {
+    background: var(--accent);
+    color: white;
+}
+
+.certificate-download:hover {
+    background: var(--accent-dark);
+}
+
 
 /* LANGUAGES */
 
@@ -487,6 +619,7 @@ h2 {
     background: var(--paper);
     font-weight: 600;
 }
+
 
 /* CONTACT */
 
@@ -528,6 +661,7 @@ h2 {
     color: #e6a17b;
 }
 
+
 /* FOOTER */
 
 .footer {
@@ -539,7 +673,7 @@ h2 {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    font-size: .8rem;
+    font-size: 0.8rem;
     color: var(--muted);
 }
 
@@ -547,13 +681,53 @@ h2 {
     margin: 0;
 }
 
-/* TABLET RESPONSIVE DESIGN */
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 950px) {
+
+    .nav-links {
+        gap: 12px;
+        font-size: 0.76rem;
+    }
+
+    .certificate-grid {
+        gap: 16px;
+    }
+
+}
+
+
+/* MOBILE NAVIGATION */
 
 @media (max-width: 800px) {
 
+    .menu-toggle {
+        display: block;
+    }
+
     .nav-links {
-        gap: 15px;
-        font-size: .8rem;
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--paper);
+        padding: 20px 25px;
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        font-size: 0.9rem;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-contact {
+        display: block;
+        text-align: center;
     }
 
     .hero-grid {
@@ -572,46 +746,24 @@ h2 {
     .cert-grid {
         grid-template-columns: 1fr;
     }
+
 }
 
-/* MOBILE RESPONSIVE DESIGN */
+
+/* SMALL MOBILE */
 
 @media (max-width: 640px) {
 
     .container {
-        width: min(100% - 32px, var(--max));
+        width: calc(100% - 32px);
     }
 
     .nav {
         min-height: 66px;
     }
 
-    .menu-toggle {
-        display: block;
-        cursor: pointer;
-    }
-
     .nav-links {
-        display: none;
-        position: absolute;
         top: 66px;
-        left: 0;
-        right: 0;
-        background: var(--paper);
-        padding: 18px 24px 24px;
-        border-bottom: 1px solid var(--line);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 13px;
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-
-    .nav-contact {
-        display: inline-block;
-        text-align: center;
     }
 
     .hero-grid {
@@ -657,6 +809,18 @@ h2 {
         min-height: 230px;
     }
 
+    .project-content {
+        padding: 25px;
+    }
+
+    .certificate-card {
+        padding: 23px;
+    }
+
+    .certificate-actions a {
+        flex: 1;
+    }
+
     .contact-inner {
         align-items: flex-start;
         flex-direction: column;
@@ -670,4 +834,9 @@ h2 {
         flex-direction: column;
         gap: 7px;
     }
+
+    .scroll-cue {
+        display: none;
+    }
+
 }
